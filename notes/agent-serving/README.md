@@ -1,7 +1,7 @@
 ---
 title: "Agent Serving Reading List"
 updated: 2026-12-01
-owner: liuyang1271
+maintainers: ["@liuyang1271"]
 ---
 
 # Agent Serving Reading List

@@ -2,7 +2,10 @@
 status: reviewed
 topic: agent-serving
 paper: ReAct
-owner: liuyang1271
+owners: ["@liuyang1271"]
+affiliations: ["Princeton University", "Google Research"]
+venue: "ICLR 2023"
+year: "2023"
 updated: 2026-12-01
 ---
 
@@ -26,10 +29,10 @@ Thought -> Action -> Observation -> Thought -> Action -> ...
 The model acts as the controller. There is no explicit dependency graph or global schedule; the execution structure emerges step by step.
 
 <div align="center">
-  <img width="760" alt="Comparison of Standard, CoT, Act-only, and ReAct prompting" src="../../assets/react-figure-1.svg">
+  <img width="760" alt="Comparison of Standard, CoT, Act-only, and ReAct prompting" src="../../assets/agent-serving/react/figure-1.svg">
 </div>
 
-*Figure 1: Comparison of Standard, CoT, Act-only, and ReAct prompting. Source: [ReAct](https://arxiv.org/abs/2210.03629), Figure 1.*
+*Figure 1: Comparison of Standard, CoT, Act-only, and ReAct prompting. Source: [ReAct](https://arxiv.org/abs/2210.03629), Figure 1. License: CC BY 4.0.*
 
 ## Key Mechanisms
 

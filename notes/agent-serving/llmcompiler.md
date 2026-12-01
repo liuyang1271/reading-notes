@@ -2,7 +2,10 @@
 status: reviewed
 topic: agent-serving
 paper: LLMCompiler
-owner: liuyang1271
+owners: ["@liuyang1271"]
+affiliations: ["UC Berkeley", "ICSI", "LBNL"]
+venue: "ICML 2024"
+year: "2024"
 updated: 2026-12-01
 ---
 
@@ -20,10 +23,10 @@ ReAct-style function calling is sequential: the model calls one tool, observes t
 LLMCompiler asks an LLM Planner to decompose a request into tasks with explicit dependencies, forming a DAG. A Task Fetching Unit dispatches tasks whose dependencies are satisfied, and an Executor runs independent tasks in parallel. The graph is static per request: it is generated once and can be regenerated when the execution flow cannot be determined in advance.
 
 <div align="center">
-  <img width="860" alt="LLMCompiler compared with ReAct on a parallel function-calling task" src="../../assets/llmcompiler-figure-1.png">
+  <img width="860" alt="LLMCompiler compared with ReAct on a parallel function-calling task" src="../../assets/agent-serving/llmcompiler/figure-1.png">
 </div>
 
-*Figure 1: Runtime dynamics of LLMCompiler compared with ReAct. Source: [LLMCompiler](https://arxiv.org/abs/2312.04511), Figure 1.*
+*Figure 1: Runtime dynamics of LLMCompiler compared with ReAct. Source: [LLMCompiler](https://arxiv.org/abs/2312.04511), Figure 1. License: arXiv non-exclusive distribution.*
 
 ## Key Mechanisms
 
@@ -34,10 +37,10 @@ LLMCompiler asks an LLM Planner to decompose a request into tasks with explicit 
 - **Dynamic replanning:** sends intermediate results back to the planner for tasks with unpredictable branches.
 
 <div align="center">
-  <img width="860" alt="LLMCompiler planner, task fetching unit, and executor architecture" src="../../assets/llmcompiler-figure-2.png">
+  <img width="860" alt="LLMCompiler planner, task fetching unit, and executor architecture" src="../../assets/agent-serving/llmcompiler/figure-2.png">
 </div>
 
-*Figure 2: LLMCompiler architecture with the Function Calling Planner, Task Fetching Unit, and Executor. Source: [LLMCompiler](https://arxiv.org/abs/2312.04511), Figure 2.*
+*Figure 2: LLMCompiler architecture with the Function Calling Planner, Task Fetching Unit, and Executor. Source: [LLMCompiler](https://arxiv.org/abs/2312.04511), Figure 2. License: arXiv non-exclusive distribution.*
 
 ## Results
 

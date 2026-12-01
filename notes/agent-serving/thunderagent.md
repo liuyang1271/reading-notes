@@ -2,7 +2,10 @@
 status: reviewed
 topic: agent-serving
 paper: ThunderAgent
-owner: liuyang1271
+owners: ["@liuyang1271"]
+affiliations: ["Georgia Institute of Technology", "Individual Researcher", "University of Illinois Urbana-Champaign", "Carnegie Mellon University", "Together AI"]
+venue: "arXiv preprint"
+year: "2026"
 updated: 2026-12-01
 ---
 
@@ -20,10 +23,10 @@ Agentic inference is often assembled from an LLM serving engine and a separate t
 ThunderAgent represents each workflow as a program with context size, tool environments, placement, execution phase, and scheduling status. It uses this program-level view to coordinate KV cache, node placement, and tool resources across the entire workflow.
 
 <div align="center">
-  <img width="900" alt="ThunderAgent scheduling states and memory management overview" src="../../assets/thunderagent-figure-3.png">
+  <img width="900" alt="ThunderAgent scheduling states and memory management overview" src="../../assets/agent-serving/thunderagent/figure-3.png">
 </div>
 
-*Figure 3: ThunderAgent scheduling-state transitions, global waiting queue, and memory management. Source: [ThunderAgent](https://arxiv.org/abs/2602.13692), Figure 3.*
+*Figure 3: ThunderAgent scheduling-state transitions, global waiting queue, and memory management. Source: [ThunderAgent](https://arxiv.org/abs/2602.13692), Figure 3. License: CC BY 4.0.*
 
 ## Key Mechanisms
 
