@@ -4,9 +4,10 @@ Public paper-reading notes for a small research group.
 
 ## Reading Notes
 
-- [Agent Serving Reading List: From ReAct to Runtime Execution Graphs](notes/agent-serving/README.md)
+- [Agent Workflow Scheduling Reading List: From ReAct to Runtime Execution Graphs](notes/agent-workflow-scheduling/README.md)
+- [Agent RSI Reading List: From Harness^2 to Adversarial Co-Evolution](notes/agent-rsi/README.md)
 
-The linked page is the topic index and reading list. It tracks which papers have detailed notes, gives a short summary of each paper, and links to the individual Markdown files.
+Each linked page is a topic index and reading list. It tracks which papers have detailed notes, gives a short summary of each paper, and links to the individual Markdown files.
 
 ## Repository Layout
 
@@ -20,18 +21,25 @@ reading-notes/
 ├── templates/
 │   └── paper-note.md
 ├── notes/
-│   └── agent-serving/
+│   ├── agent-workflow-scheduling/
+│   │   ├── README.md       # topic index + reading list
+│   │   ├── react.md
+│   │   ├── llmcompiler.md
+│   │   └── thunderagent.md
+│   └── agent-rsi/
 │       ├── README.md       # topic index + reading list
-│       ├── react.md
-│       ├── llmcompiler.md
-│       └── thunderagent.md
+│       ├── harness2.md
+│       └── haste.md
 └── assets/
     ├── README.md           # global image rules only
-    └── agent-serving/
-        ├── react/figure-1.svg
-        ├── llmcompiler/figure-1.png
-        ├── llmcompiler/figure-2.png
-        └── thunderagent/figure-3.png
+    ├── agent-workflow-scheduling/
+    │   ├── react/figure-1.svg
+    │   ├── llmcompiler/figure-1.png
+    │   ├── llmcompiler/figure-2.png
+    │   └── thunderagent/figure-3.png
+    └── agent-rsi/
+        ├── harness2/figure-3.png
+        └── haste/figure-2.png
 ```
 
 ## Writing Conventions
@@ -45,7 +53,7 @@ reading-notes/
 - Use a confirmed publication venue and year when available; otherwise use `arXiv preprint` or `TODO`.
 - Topic indexes use `maintainers`; their metadata semantics are defined in [CONTRIBUTING.md](CONTRIBUTING.md).
 - When a note is added, add a checked item and a one-paragraph summary to the topic reading list.
-- Include original paper figures only when essential; keep the caption, source, figure number, and license in the note, not in `assets/README.md`.
+- Use the paper's original figure when a figure is essential. Do not substitute a hand-redrawn approximation; if the source license prevents redistribution, link to the paper figure instead. Keep the caption, source, figure number, and license in the note, not in `assets/README.md`.
 - One PR should add or update one paper note or one focused topic.
 
 ## License

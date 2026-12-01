@@ -1,6 +1,6 @@
 ---
 status: draft
-topic: agent-serving
+topic: <topic>
 paper: Paper Name
 owners: ["@your-github-handle"]
 affiliations: []

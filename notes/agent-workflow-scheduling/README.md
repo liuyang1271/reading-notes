@@ -1,22 +1,24 @@
 ---
-title: "Agent Serving Reading List"
+title: "Agent Workflow Scheduling Reading List"
 updated: 2026-12-01
 maintainers: ["@liuyang1271"]
 ---
 
-# Agent Serving Reading List
+# Agent Workflow Scheduling Reading List
 
-This page is the topic index for agent-serving notes. A checked box means a detailed note is complete; unchecked papers are still queued.
+This page is the topic index for agent-workflow-scheduling notes. A checked box means a detailed note is complete; unchecked papers are still queued.
+
+The topic focuses on how agent workflows expose dependency, dataflow, and resource structure to the runtime, and how the system co-schedules CPU-side tools, GPU inference, KV cache, memory, and tool waits across those workflows.
 
 **Timeline:** ReAct (2022) -> LLMCompiler (2023) -> Parrot (2024) -> Halo / Autellix / Continuum (2025) -> ThunderAgent / Nalar / TraceCompiler (2026)
 
 ## Reading List
 
-- [x] **ReAct (2022)** — [ReAct](https://arxiv.org/abs/2210.03629) replaces a static chain of thought with an observation-driven loop of reasoning and tool actions. It is flexible under partial observability, but execution is serial and exposes no dependency graph to the serving layer. [Detailed note](react.md).
+- [x] **ReAct (2022)** — [ReAct](https://arxiv.org/abs/2210.03629) replaces a static chain of thought with an observation-driven loop of reasoning and tool actions. It is flexible under partial observability, but execution is serial and exposes no dependency graph to the scheduling layer. [Detailed note](react.md).
 
-- [x] **LLMCompiler (2023; ICML 2024)** — [LLMCompiler](https://arxiv.org/abs/2312.04511) compiles each request into a task DAG, dispatches ready tasks in parallel, and feeds results to dependent tasks. The graph is static per request but can be regenerated when execution flow is unpredictable. [Detailed note](llmcompiler.md).
+- [x] **LLMCompiler (2023; ICML 2024)** — [LLMCompiler](https://arxiv.org/abs/2312.04511) compiles each request into a task DAG, dispatches ready tasks in parallel, and feeds results to dependent tasks. The graph is static per request but can be regenerated when execution flow is unpredictable. It exposes workflow-level parallelism to a runtime scheduler. [Detailed note](llmcompiler.md).
 
-- [ ] **Parrot (2024)** — [Parrot](https://arxiv.org/abs/2405.19888) exposes application dataflow to the serving layer through Semantic Variables. It uses a session-level DAG for dependency-aware execution, reverse-topological priority propagation, and prefix sharing.
+- [ ] **Parrot (2024)** — [Parrot](https://arxiv.org/abs/2405.19888) exposes application dataflow to the runtime layer through Semantic Variables. It uses a session-level DAG for dependency-aware execution, reverse-topological priority propagation, and prefix sharing.
 
 - [ ] **Halo (2025)** — [Halo](https://arxiv.org/abs/2509.02121) treats structured agent workflows as static query-plan DAGs. It consolidates batch queries, schedules topological cuts, and places LLM/tool nodes across heterogeneous GPU and CPU resources.
 

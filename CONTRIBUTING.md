@@ -15,7 +15,7 @@ This repository is a small-team reading-notes base. Keep the workflow simple and
 Do not confuse `owners` with `affiliations`: `owners` maintain the note, while `affiliations` describe the paper's authors. Do not require empty `reviewers` or `contributors` arrays when those fields are unused.
 Use broad institution names only; do not add Author / Affiliation tables.
 
-There is exactly one topic README, such as `notes/agent-serving/README.md`. It is maintained by the topic maintainers. Do not create personal indexes such as `README-alice.md`.
+There is exactly one topic README, such as `notes/<topic>/README.md`. It is maintained by the topic maintainers. Do not create personal indexes such as `README-alice.md`.
 
 ## Branch and PR model
 
