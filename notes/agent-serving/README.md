@@ -1,0 +1,37 @@
+---
+title: "Agent Serving Reading List"
+updated: 2026-12-01
+owner: liuyang1271
+---
+
+# Agent Serving Reading List
+
+This page is the topic index for agent-serving notes. A checked box means a detailed note is complete; unchecked papers are still queued.
+
+**Timeline:** ReAct (2022) -> LLMCompiler (2023) -> Parrot (2024) -> Halo / Autellix / Continuum (2025) -> ThunderAgent / Nalar / TraceCompiler (2026)
+
+## Reading List
+
+- [x] **ReAct (2022)** — [ReAct](https://arxiv.org/abs/2210.03629) replaces a static chain of thought with an observation-driven loop of reasoning and tool actions. It is flexible under partial observability, but execution is serial and exposes no dependency graph to the serving layer. [Detailed note](react.md).
+
+- [x] **LLMCompiler (2023; ICML 2024)** — [LLMCompiler](https://arxiv.org/abs/2312.04511) compiles each request into a task DAG, dispatches ready tasks in parallel, and feeds results to dependent tasks. The graph is static per request but can be regenerated when execution flow is unpredictable. [Detailed note](llmcompiler.md).
+
+- [ ] **Parrot (2024)** — [Parrot](https://arxiv.org/abs/2405.19888) exposes application dataflow to the serving layer through Semantic Variables. It uses a session-level DAG for dependency-aware execution, reverse-topological priority propagation, and prefix sharing.
+
+- [ ] **Halo (2025)** — [Halo](https://arxiv.org/abs/2509.02121) treats structured agent workflows as static query-plan DAGs. It consolidates batch queries, schedules topological cuts, and places LLM/tool nodes across heterogeneous GPU and CPU resources.
+
+- [ ] **Autellix (2025)** — [Autellix](https://arxiv.org/abs/2502.13965) makes the agent program the scheduling unit. A process table tracks attained service and waiting time, while PLAS/ATLAS assign priorities from program progress and a scalar critical-path estimate.
+
+- [ ] **Continuum (2025)** — [Continuum](https://arxiv.org/abs/2511.02230) targets the pause between an LLM call and a tool return. It pins KV cache with a time-to-live value and combines this with program-level FCFS to preserve multi-turn continuity.
+
+- [x] **ThunderAgent (2026)** — [ThunderAgent](https://arxiv.org/abs/2602.13692) treats the whole workflow as a program-level resource state machine. It coordinates KV cache, cross-node memory, and tool environments, with pause/restore and shortest-context eviction. [Detailed note](thunderagent.md).
+
+- [ ] **Nalar (2026)** — [Nalar](https://arxiv.org/abs/2601.05109) reconstructs an execution graph at runtime from auto-generated futures and producer-consumer metadata. Local controllers handle latency-sensitive events while a global controller periodically revisits routing, priority, migration, and KV placement.
+
+- [ ] **TraceCompiler (2026)** — [TraceCompiler](https://arxiv.org/abs/2608.02680) mines recurring agent traces and compiles them into mostly deterministic workflows. It admits dependencies only when value provenance is unique and keeps ambiguous relations out of the execution order.
+
+## Related Notes
+
+- [ReAct](react.md)
+- [LLMCompiler](llmcompiler.md)
+- [ThunderAgent](thunderagent.md)
