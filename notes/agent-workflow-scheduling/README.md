@@ -28,7 +28,7 @@ The topic focuses on how agent workflows expose dependency, dataflow, and resour
 
 - [x] **ThunderAgent (2026)** — [ThunderAgent](https://arxiv.org/abs/2602.13692) treats the whole workflow as a program-level resource state machine. It coordinates KV cache, cross-node memory, and tool environments, with pause/restore and shortest-context eviction. [Detailed note](thunderagent.md).
 
-- [ ] **Nalar (2026)** — [Nalar](https://arxiv.org/abs/2601.05109) reconstructs an execution graph at runtime from auto-generated futures and producer-consumer metadata. Local controllers handle latency-sensitive events while a global controller periodically revisits routing, priority, migration, and KV placement.
+- [x] **Nalar (2026)** — [Nalar](https://arxiv.org/abs/2601.05109) reconstructs an execution graph at runtime from auto-generated stubs and semantic futures that carry producer-consumer metadata. Component-level controllers handle latency-sensitive events while a global controller periodically revisits routing, priority, resource allocation, migration, and KV placement. Its KV policy offloads only when expected idle time exceeds transfer cost and prefetches before dependencies resolve. [Detailed note](nalar.md).
 
 - [ ] **TraceCompiler (2026)** — [TraceCompiler](https://arxiv.org/abs/2608.02680) mines recurring agent traces and compiles them into mostly deterministic workflows. It admits dependencies only when value provenance is unique and keeps ambiguous relations out of the execution order.
 
@@ -37,3 +37,4 @@ The topic focuses on how agent workflows expose dependency, dataflow, and resour
 - [ReAct](react.md)
 - [LLMCompiler](llmcompiler.md)
 - [ThunderAgent](thunderagent.md)
+- [Nalar](nalar.md)
