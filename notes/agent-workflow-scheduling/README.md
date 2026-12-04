@@ -1,6 +1,6 @@
 ---
 title: "Agent Workflow Scheduling Reading List"
-updated: 2026-12-01
+updated: 2026-12-04
 maintainers: ["@liuyang1271"]
 ---
 
@@ -22,7 +22,7 @@ The topic focuses on how agent workflows expose dependency, dataflow, and resour
 
 - [ ] **Halo (2025)** — [Halo](https://arxiv.org/abs/2509.02121) treats structured agent workflows as static query-plan DAGs. It consolidates batch queries, schedules topological cuts, and places LLM/tool nodes across heterogeneous GPU and CPU resources.
 
-- [ ] **Autellix (2025)** — [Autellix](https://arxiv.org/abs/2502.13965) makes the agent program the scheduling unit. A process table tracks attained service and waiting time, while PLAS/ATLAS assign priorities from program progress and a scalar critical-path estimate.
+- [x] **Autellix (2025)** — [Autellix](https://arxiv.org/abs/2502.13965) makes the agent program the scheduling unit. A process table tracks program-level attained service and waiting time; PLAS and ATLAS place calls into MLFQ-like queues according to program progress or critical-path service instead of call arrival or call-level history. This removes the program-level head-of-line blocking that persists under FCFS and MLFQ. [Detailed note](autellix.md).
 
 - [ ] **Continuum (2025)** — [Continuum](https://arxiv.org/abs/2511.02230) targets the pause between an LLM call and a tool return. It pins KV cache with a time-to-live value and combines this with program-level FCFS to preserve multi-turn continuity.
 
@@ -36,5 +36,6 @@ The topic focuses on how agent workflows expose dependency, dataflow, and resour
 
 - [ReAct](react.md)
 - [LLMCompiler](llmcompiler.md)
+- [Autellix](autellix.md)
 - [ThunderAgent](thunderagent.md)
 - [Nalar](nalar.md)
