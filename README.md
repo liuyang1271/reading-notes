@@ -25,7 +25,9 @@ reading-notes/
 │   │   ├── README.md       # topic index + reading list
 │   │   ├── react.md
 │   │   ├── llmcompiler.md
-│   │   └── thunderagent.md
+│   │   ├── autellix.md
+│   │   ├── thunderagent.md
+│   │   └── nalar.md
 │   └── agent-rsi/
 │       ├── README.md       # topic index + reading list
 │       ├── harness2.md
@@ -36,6 +38,8 @@ reading-notes/
     │   ├── react/figure-1.svg
     │   ├── llmcompiler/figure-1.png
     │   ├── llmcompiler/figure-2.png
+    │   ├── autellix/figure-2.png
+    │   ├── nalar/figure-1.png
     │   └── thunderagent/figure-3.png
     └── agent-rsi/
         ├── harness2/figure-3.png
