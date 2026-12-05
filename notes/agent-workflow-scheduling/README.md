@@ -1,6 +1,6 @@
 ---
 title: "Agent Workflow Scheduling Reading List"
-updated: 2026-12-04
+updated: 2026-12-05
 maintainers: ["@liuyang1271"]
 ---
 
@@ -10,7 +10,7 @@ This page is the topic index for agent-workflow-scheduling notes. A checked box 
 
 The topic focuses on how agent workflows expose dependency, dataflow, and resource structure to the runtime, and how the system co-schedules CPU-side tools, GPU inference, KV cache, memory, and tool waits across those workflows.
 
-**Timeline:** ReAct (2022) -> LLMCompiler (2023) -> Parrot (2024) -> Halo / Autellix / Continuum (2025) -> ThunderAgent / Nalar / TraceCompiler (2026)
+**Timeline:** ReAct (2022) -> LLMCompiler (2023) -> Parrot (2024) -> Halo / Autellix / Continuum (2025) -> ThunderAgent / Nalar / PASTE / TraceCompiler (2026)
 
 ## Reading List
 
@@ -30,7 +30,19 @@ The topic focuses on how agent workflows expose dependency, dataflow, and resour
 
 - [x] **Nalar (2026)** — [Nalar](https://arxiv.org/abs/2601.05109) reconstructs an execution graph at runtime from auto-generated stubs and semantic futures that carry producer-consumer metadata. Component-level controllers handle latency-sensitive events while a global controller periodically revisits routing, priority, resource allocation, migration, and KV placement. Its KV policy offloads only when expected idle time exceeds transfer cost and prefetches before dependencies resolve. [Detailed note](nalar.md).
 
+- [x] **PASTE (2026)** — [PASTE](https://arxiv.org/abs/2603.18897) makes tool execution part of the serving schedule. It mines recurring tool-call patterns and implicit dataflow, predicts concrete future invocations including arguments, runs them speculatively while the LLM generates, and keeps results isolated until the LLM confirms them. An LLM–tool co-scheduler then admits returning sessions by expected exposed-tool-time gain per unit of LLM pressure, preventing tool acceleration from turning into GPU queueing. [Detailed note](paste.md).
+
 - [ ] **TraceCompiler (2026)** — [TraceCompiler](https://arxiv.org/abs/2608.02680) mines recurring agent traces and compiles them into mostly deterministic workflows. It admits dependencies only when value provenance is unique and keeps ambiguous relations out of the execution order.
+
+## Complementary Scheduling Views
+
+The notes can be read along three complementary axes:
+
+- **Temporal scheduling (Autellix):** decides *when* a program runs on the NPU/accelerator. Autellix schedules at program granularity and uses PLAS/ATLAS to favor programs with less attained service, which approximates short-job-first for agent programs.
+- **Spatial scheduling (ThunderAgent):** decides *which programs stay resident* in NPU/accelerator memory. ThunderAgent treats the workflow as a resource state machine and, under memory pressure, evicts programs with the shortest context first.
+- **Prediction-driven priority (PASTE):** decides *which returning session should run next* from predicted tool behavior. PASTE predicts concrete future tool calls, overlaps them with LLM generation, and ranks returning sessions by expected exposed-tool-time gain versus incremental LLM pressure.
+
+These are complementary rather than competing replacements: Autellix controls temporal multiplexing, ThunderAgent controls spatial residency and eviction, and PASTE controls phase-aware admission using tool-call prediction. A unified agent-serving scheduler could use PASTE-style predictions to anticipate tool windows, Autellix-style program progress to choose the next program, and ThunderAgent-style state to place or evict KV/tool state. The PASTE, Autellix, and ThunderAgent prototypes are evaluated on GPUs; the temporal/spatial/prediction distinction is accelerator-agnostic and applies directly to NPU serving.
 
 ## Related Notes
 
@@ -39,3 +51,4 @@ The topic focuses on how agent workflows expose dependency, dataflow, and resour
 - [Autellix](autellix.md)
 - [ThunderAgent](thunderagent.md)
 - [Nalar](nalar.md)
+- [PASTE](paste.md)

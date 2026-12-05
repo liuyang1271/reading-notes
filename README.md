@@ -27,7 +27,8 @@ reading-notes/
 │   │   ├── llmcompiler.md
 │   │   ├── autellix.md
 │   │   ├── thunderagent.md
-│   │   └── nalar.md
+│   │   ├── nalar.md
+│   │   └── paste.md
 │   └── agent-rsi/
 │       ├── README.md       # topic index + reading list
 │       ├── harness2.md
@@ -40,7 +41,8 @@ reading-notes/
     │   ├── llmcompiler/figure-2.png
     │   ├── autellix/figure-2.png
     │   ├── nalar/figure-1.png
-    │   └── thunderagent/figure-3.png
+    │   ├── thunderagent/figure-3.png
+    │   └── paste/figure-7.svg
     └── agent-rsi/
         ├── harness2/figure-3.png
         └── haste/figure-2.png
