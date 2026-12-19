@@ -28,7 +28,8 @@ reading-notes/
 │   │   ├── autellix.md
 │   │   ├── thunderagent.md
 │   │   ├── nalar.md
-│   │   └── paste.md
+│   │   ├── paste.md
+│   │   └── mars.md
 │   └── agent-rsi/
 │       ├── README.md       # topic index + reading list
 │       ├── harness2.md

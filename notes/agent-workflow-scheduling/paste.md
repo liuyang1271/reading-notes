@@ -11,7 +11,7 @@ updated: 2026-12-05
 
 # PASTE: Parallelizing Tool Execution and LLM Generation for Low-Latency Agent Serving
 
-**Paper:** [PASTE](https://arxiv.org/abs/2603.18897) (2026)  
+**Paper:** [PASTE](https://arxiv.org/abs/2603.18897) (2026)\
 **Authors:** Yifan Sui, Han Zhao, Rui Ma, Zhiyuan He, Hao Wang, Kaiqiang Xu, Kai Chen, Jianxun Li, Yuqing Yang
 
 ## Background
