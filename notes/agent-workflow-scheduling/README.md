@@ -1,6 +1,6 @@
 ---
 title: "Agent Workflow Scheduling Reading List"
-updated: 2026-12-04
+updated: 2026-12-19
 maintainers: ["@liuyang1271"]
 ---
 
@@ -10,7 +10,7 @@ This page is the topic index for agent-workflow-scheduling notes. A checked box 
 
 The topic focuses on how agent workflows expose dependency, dataflow, and resource structure to the runtime, and how the system co-schedules CPU-side tools, GPU inference, KV cache, memory, and tool waits across those workflows.
 
-**Timeline:** ReAct (2022) -> LLMCompiler (2023) -> Parrot (2024) -> Halo / Autellix / Continuum (2025) -> ThunderAgent / Nalar / TraceCompiler (2026)
+**Timeline:** ReAct (2022) -> LLMCompiler (2023) -> Parrot (2024) -> Halo / Autellix / Continuum (2025) -> ThunderAgent / Nalar / PASTE / MARS / TraceCompiler (2026)
 
 ## Reading List
 
@@ -30,7 +30,22 @@ The topic focuses on how agent workflows expose dependency, dataflow, and resour
 
 - [x] **Nalar (2026)** — [Nalar](https://arxiv.org/abs/2601.05109) reconstructs an execution graph at runtime from auto-generated stubs and semantic futures that carry producer-consumer metadata. Component-level controllers handle latency-sensitive events while a global controller periodically revisits routing, priority, resource allocation, migration, and KV placement. Its KV policy offloads only when expected idle time exceeds transfer cost and prefetches before dependencies resolve. [Detailed note](nalar.md).
 
+- [x] **PASTE (2026)** — [PASTE](https://arxiv.org/abs/2603.18897) makes tool execution part of the serving schedule. It mines recurring tool-call patterns and implicit dataflow, predicts concrete future invocations including arguments, runs them speculatively while the LLM generates, and keeps results isolated until the LLM confirms them. An LLM–tool co-scheduler then admits returning sessions by expected exposed-tool-time gain per unit of LLM pressure, preventing tool acceleration from turning into GPU queueing. [Detailed note](paste.md).
+
+- [x] **MARS (2026)** — [MARS](https://arxiv.org/html/2604.26963v3) limits how many root workflows enter the engine and how much KV memory their initial prefixes can consume. As tool results and child sessions grow the active contexts, rising KV utilization narrows the admission window. Inside the engine, the scheduler shrinks each prefill chunk to fit the available KV blocks before resorting to preemption. [Detailed note](mars.md).
+
 - [ ] **TraceCompiler (2026)** — [TraceCompiler](https://arxiv.org/abs/2608.02680) mines recurring agent traces and compiles them into mostly deterministic workflows. It admits dependencies only when value provenance is unique and keeps ambiguous relations out of the execution order.
+
+## Complementary Scheduling Views
+
+Four scheduling decisions shape how workflows share an accelerator.
+
+- **Temporal scheduling (Autellix)** decides *when a program runs*. PLAS and ATLAS favor programs with less attained service, approximating shortest-job-first scheduling.
+- **Spatial scheduling (ThunderAgent)** decides *which programs stay resident*. ThunderAgent tracks each workflow's resource state and evicts programs with the shortest context first under memory pressure.
+- **Prediction-driven priority (PASTE)** decides *which returning session should run next*. PASTE overlaps predicted tool calls with generation and ranks returning sessions by expected tool time saved per unit of additional LLM pressure.
+- **KV-aware admission and allocation (MARS)** determines *which new workflows fit* and *how much prefill each call can run this iteration*. Both decisions use the engine's current KV capacity.
+
+Consider a workflow returning from a tool with a large result. PASTE can anticipate the return, Autellix can rank the program by its progress, and ThunderAgent can decide which state to keep resident. In MARS the workflow keeps its admission slot throughout the tool wait. Its next prefill can run in smaller chunks even while the controller pauses new admissions. These decisions also arise in NPU serving, though the papers evaluate their prototypes on GPUs.
 
 ## Related Notes
 
@@ -39,3 +54,5 @@ The topic focuses on how agent workflows expose dependency, dataflow, and resour
 - [Autellix](autellix.md)
 - [ThunderAgent](thunderagent.md)
 - [Nalar](nalar.md)
+- [PASTE](paste.md)
+- [MARS](mars.md)
